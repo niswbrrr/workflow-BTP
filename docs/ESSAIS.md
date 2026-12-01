@@ -102,7 +102,7 @@ en chaîne non recalculées (9 sur 14) ; trois questions identiques adressées a
 constat fusionné et 24 questions écartées par le plafond (regroupement par constat et exclusion
 des co-auteurs).
 
-### 4.3 Enregistrement personnel (coût ≈ 0,15 $)
+### 4.3 Enregistrement personnel (coût ≈ 0,15 $, plus 0,056 $ pour un premier appel sans argument)
 
 `python install.py` dans `~/.claude`, puis, depuis un projet **vide**,
 `/audit-dossier-btp /tmp/dossier_qui_n_existe_pas mode=rapide` : workflow trouvé dans
@@ -122,7 +122,7 @@ premier essai avec de vrais agents ». **Exécution complète de bout en bout** 
 | Plan | économie, métrés, CCTP, architecture, enveloppe, synthèse inter-lots ; structure, BIM et CVC écartés par le plafond du mode rapide (déclaré dans les limites) |
 | Collecte | 42 constats, 0 fichier rejeté, citations toutes retrouvées mot pour mot, plus aucune formule non recalculable |
 | Dédoublonnage | 7 fusions, 2 paires jugées distinctes → 28 constats |
-| Échanges | 45 transmissions ; 16 adressées à un co-auteur écartées et reportées aux arbitrages ; questions voisines regroupées ; 17 réponses de 6 agents : 7 confirmations, 6 nuances, 4 non résolus, toutes indépendantes |
+| Échanges | 45 transmissions ; 16 adressées à un co-auteur écartées et reportées aux arbitrages ; 10 écartées par le plafond de 3 sujets par destinataire ; questions voisines regroupées ; 17 réponses de 6 agents : 7 confirmations, 6 nuances, 4 non résolus, toutes indépendantes |
 | Vérification | 10 constats, 10 vérificateurs (6 confirmations, 4 « reformuler ») ; 6 constats non vérifiés faute de place dans le plafond (déclarés) |
 | Statuts finaux | 16 corroborés, 12 à vérifier ; aucun contesté (aucune réfutation en mode rapide) |
 | Porte qualité | conforme avec réserves, 0 erreur (avertissements : constats « à vérifier » cités dans la synthèse, étiquetés) |

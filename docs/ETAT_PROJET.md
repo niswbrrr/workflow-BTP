@@ -6,6 +6,11 @@ distingue ce qui est **vérifié** (avec la nature de la vérification) de ce qu
 opérationnelle sans preuve. Historique détaillé de la dernière heure de travail :
 [docs/journaux/2026-10-11-reconstitution-session-claude.md](journaux/2026-10-11-reconstitution-session-claude.md).
 
+> **Mise à jour du 2026-12-01** : intégration continue ajoutée (`.github/workflows/tests.yml`,
+> problème ouvert n° 1 et étape n° 1) ; écarts de documentation du point 7.3 corrigés dans
+> `docs/ESSAIS.md` et `README.md` (le message du commit `f008fa9` reste tel quel, l'historique
+> n'est pas réécrit) ; licence MIT, guide de contribution et modèles d'issues ajoutés.
+
 Niveaux de vérification :
 
 - **réel** : exécuté par Claude Code 2.1.296 avec de vrais agents ;

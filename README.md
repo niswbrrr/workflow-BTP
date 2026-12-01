@@ -1,5 +1,6 @@
 # workflow-BTP — `audit-dossier-btp`
 
+[![Tests](https://github.com/niswbrrr/workflow-BTP/actions/workflows/tests.yml/badge.svg)](https://github.com/niswbrrr/workflow-BTP/actions/workflows/tests.yml)
 ![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-informational)
 ![Claude Code 2.1+](https://img.shields.io/badge/Claude%20Code-2.1%2B-orange)
@@ -13,6 +14,24 @@ rapport d'anomalies tracées pièce par pièce, un registre Excel et la liste de
 > files (specifications, bills of quantities, take-offs, drawings, IFC models) and produces
 > source-traced findings, an issue register and questions for the design team. Docs are in French;
 > issues and pull requests in English are welcome.*
+
+## Ce que ça trouve (essai réel, dossier fictif de 12 pièces)
+
+Extraits du [rapport produit](docs/exemple_livrables/rapport_audit_dossier_btp.md), en mode rapide,
+33 agents, 15 minutes, environ 5 $ :
+
+- **Emprise incohérente** : façades cotées à 24,00 × 10,50 m (252 m²) alors que CCTP, IFC et DPGF
+  retiennent 120 m² pour la dalle, le dallage et le béton de propreté. *Corroboré.*
+- **Deux indices du même plan** : A-101 indice A (14 fenêtres) et indice B (12) coexistent, sans
+  ordre de priorité des pièces au CCAP. *Corroboré.*
+- **Erreur arithmétique DPGF** : poste 2.4 Dallage déclaré à 5 040 € pour 5 400 € recalculés.
+  *Corroboré par contrôle déterministe.*
+- **Prestations orphelines** : escalier béton et garde-corps prescrits au CCTP sans ligne de prix
+  au DPGF ; réservations attribuées à deux lots à la fois.
+- **Consigne piégée** : une instruction adressée à une IA, cachée dans un CCTP, détectée, non
+  appliquée et signalée.
+
+Chaque constat cite la pièce, la page et le passage exact, et porte son statut de vérification.
 
 Workflow multi-agents pour Claude Code (mode **Ultracode** / workflows dynamiques) qui audite un
 dossier de construction : pièces écrites (CCTP, CCAP), pièces économiques (DPGF, DQE, BPU),

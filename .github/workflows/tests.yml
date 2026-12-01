@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  outils-python:
+    name: Outils Python (bibliothèque standard, ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tests unitaires
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+  workflow:
+    name: Workflow (validation statique et bout en bout simulé)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Bibliothèques facultatives des outils
+        run: pip install pdfplumber openpyxl python-docx
+      - name: Dépendances des tests JavaScript
+        run: npm install --prefix tests
+      - name: Validation statique
+        run: node tests/valider_workflow.mjs
+      - name: Bout en bout simulé
+        run: node tests/test_e2e_simule.mjs
