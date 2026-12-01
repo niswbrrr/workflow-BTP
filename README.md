@@ -1,5 +1,19 @@
 # workflow-BTP — `audit-dossier-btp`
 
+![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-informational)
+![Claude Code 2.1+](https://img.shields.io/badge/Claude%20Code-2.1%2B-orange)
+![Contributions bienvenues](https://img.shields.io/badge/contributions-bienvenues-brightgreen)
+
+**En bref** : vous donnez un dossier DCE (CCTP, DPGF, métrés, plans, IFC), l'outil vous rend un
+rapport d'anomalies tracées pièce par pièce, un registre Excel et la liste des questions à poser
+à la maîtrise d'œuvre. Pensé pour les économistes de la construction, métreurs et étudiants BTP.
+
+> *English summary: a multi-agent Claude Code workflow that audits French construction tender
+> files (specifications, bills of quantities, take-offs, drawings, IFC models) and produces
+> source-traced findings, an issue register and questions for the design team. Docs are in French;
+> issues and pull requests in English are welcome.*
+
 Workflow multi-agents pour Claude Code (mode **Ultracode** / workflows dynamiques) qui audite un
 dossier de construction : pièces écrites (CCTP, CCAP), pièces économiques (DPGF, DQE, BPU),
 métrés, plans, coupes, détails et maquettes IFC.
@@ -35,9 +49,6 @@ La commande devient alors, dans n'importe quel projet :
 Le plugin contient le workflow, les outils Python et le contrat de données ; le workflow retrouve
 seul ses outils dans le dossier d'installation des plugins. Mise à jour : `/plugin` → Marketplaces
 → mettre à jour `workflow-btp`, ou `claude plugin update btp@workflow-btp`.
-
-> Tant que la pull request n'est pas fusionnée dans `main`, ajoutez la marketplace sur sa branche :
-> `/plugin marketplace add niswbrrr/workflow-BTP#claude/admiring-keller-43am29`.
 
 ## Installation sans plugin (copie dans l'espace personnel)
 
@@ -163,9 +174,22 @@ globale modifiée sans l'option explicite `--activer-workflows`.
 audit-dossier-btp/tools/                 outils déterministes Python (bibliothèque standard d'abord)
 audit-dossier-btp/schemas/               contrat de données (JSON Schema)
 install.py                               installation personnelle
-docs/                                    conception et résultats des essais
+docs/                                    conception, résultats des essais, journaux de session
+scripts/journal/                         extraction des journaux de session Claude Code
 tests/                                   dossier d'essai, scénario simulé, validateur, runtime simulé
+.github/                                 modèles d'issues et de pull requests
 ```
+
+## Contribuer
+
+Les retours de praticiens sont la contribution la plus précieuse : un faux positif, un oubli, une
+règle de contrôle que vous appliquez à la main. Pas besoin de coder, voir
+[CONTRIBUTING.md](CONTRIBUTING.md) et les [issues](https://github.com/niswbrrr/workflow-BTP/issues).
+
+## Licence
+
+[MIT](LICENSE) : libre d'utilisation, de modification et de redistribution, y compris en usage
+professionnel, sans garantie.
 
 ## État du projet et journal de session
 

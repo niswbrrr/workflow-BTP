@@ -7,6 +7,18 @@
   },
   "homepage": "https://github.com/niswbrrr/workflow-BTP",
   "repository": "https://github.com/niswbrrr/workflow-BTP",
-  "keywords": ["btp", "construction", "economie-de-la-construction", "dpgf", "cctp", "metre", "audit", "workflow"],
-  "workflows": ["./.claude/workflows/audit-dossier-btp.js"]
+  "keywords": [
+    "btp",
+    "construction",
+    "economie-de-la-construction",
+    "dpgf",
+    "cctp",
+    "metre",
+    "audit",
+    "workflow"
+  ],
+  "workflows": [
+    "./.claude/workflows/audit-dossier-btp.js"
+  ],
+  "license": "MIT"
 }
