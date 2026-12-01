@@ -12,14 +12,15 @@ permissions:
 jobs:
   outils-python:
     name: Outils Python (bibliothèque standard, ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    # Python 3.9 n'est plus fourni pour les images Ubuntu les plus récentes.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - name: Tests unitaires
@@ -29,11 +30,11 @@ jobs:
     name: Workflow (validation statique et bout en bout simulé)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
       - name: Bibliothèques facultatives des outils
